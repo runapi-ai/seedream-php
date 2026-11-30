@@ -15,7 +15,7 @@ use RunApi\Seedream\Models\DecomposeLayersResponse;
 readonly class DecomposeLayers extends TypedConfiguredResource
 {
     /**
-     * @param array{model: string, image_url: string, prompt?: string, size?: string, output_format?: string, callback_url?: string} $params
+     * @param array{model: string, image_url: string, prompt?: string, size?: string, output_format?: string, max_images?: int, text_recognition?: bool, callback_url?: string} $params
      */
     public function create(array $params, ?RequestOptions $options = null): TaskCreateResponse
     {
@@ -30,7 +30,7 @@ readonly class DecomposeLayers extends TypedConfiguredResource
     }
 
     /**
-     * @param array{model: string, image_url: string, prompt?: string, size?: string, output_format?: string, callback_url?: string} $params
+     * @param array{model: string, image_url: string, prompt?: string, size?: string, output_format?: string, max_images?: int, text_recognition?: bool, callback_url?: string} $params
      */
     public function run(array $params, ?RequestOptions $options = null): CompletedDecomposeLayersResponse
     {

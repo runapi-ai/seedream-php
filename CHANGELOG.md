@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.5.0](https://github.com/runapi-ai/seedream-php/releases/tag/v0.5.0) - 2026-11-30
+
+### Added
+- Support the three public Seedream 5.5 model IDs, output resolution and background controls, and layer decomposition image limits and text recognition.
+
+
 ## [v0.4.0](https://github.com/runapi-ai/seedream-php/releases/tag/v0.4.0) - 2026-10-15
 
 ### Added

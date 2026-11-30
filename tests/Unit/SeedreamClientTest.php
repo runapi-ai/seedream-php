@@ -16,6 +16,25 @@ use RunApi\Seedream\SeedreamClient;
 
 final class SeedreamClientTest extends TestCase
 {
+    public function testSeedream55RequestContracts(): void
+    {
+        $transport = new QueueHttpClient([
+            new Response(200, [], '{"id":"task-55"}'),
+            new Response(200, [], '{"id":"task-55"}'),
+            new Response(200, [], '{"id":"task-55"}')]);
+        $client = new SeedreamClient(new ClientOptions(apiKey: 'k', httpClient: $transport, maxRetries: 0));
+        $cases = [
+            ['textToImage', 'text_to_image', ['model' => 'seedream-5.5-text-to-image', 'prompt' => 'A glass teapot', 'aspect_ratio' => '1:1', 'output_resolution' => '1.5k', 'output_format' => 'png', 'background' => 'transparent']],
+            ['editImage', 'edit_image', ['model' => 'seedream-5.5-edit', 'prompt' => 'Restyle the teapot', 'source_image_urls' => ['https://cdn.runapi.ai/public/samples/image.jpg'], 'aspect_ratio' => 'auto', 'output_resolution' => '2k', 'background' => 'opaque']],
+            ['decomposeLayers', 'decompose_layers', ['model' => 'seedream-5.5-layer-decomposition', 'image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg', 'size' => '1.5K', 'max_images' => 100, 'text_recognition' => false]],
+        ];
+        foreach ($cases as $index => [$resource, $action, $params]) {
+            self::assertSame('task-55', $client->{$resource}->create($params)->id);
+            self::assertSame('/api/v1/seedream/'.$action, $transport->requests[$index]->getUri()->getPath());
+            self::assertSame($params, json_decode((string) $transport->requests[$index]->getBody(), true, flags: JSON_THROW_ON_ERROR));
+        }
+    }
+
     public function testExposesTypedResources(): void
     {
         $client = new SeedreamClient(new ClientOptions(apiKey: 'k', httpClient: new QueueHttpClient([]), maxRetries: 0));
